@@ -1,0 +1,19 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Cucumber: run current feature file",
+            "type": "shell",
+            "command": "mvn test -Dtest=CucumberRunner '-Dcucumber.features=${relativeFile}'",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Cucumber: run scenario at cursor",
+            "type": "shell",
+            "command": "mvn test -Dtest=CucumberRunner '-Dcucumber.features=${relativeFile}:${lineNumber}'",
+            "group": "test",
+            "problemMatcher": []
+        }
+    ]
+}

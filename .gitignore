@@ -1,0 +1,11 @@
+# Build Maven (clase compilate, rapoarte)
+target/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/*
+!.vscode/tasks.json
