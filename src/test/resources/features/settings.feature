@@ -15,3 +15,4 @@ Feature: Settings navigation
       | Network & internet | Airplane mode        |
       | Battery            | Battery Saver        |
       | Notifications      | Notification history |
+      | Apps               | Default apps         |

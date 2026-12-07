@@ -1,6 +1,6 @@
 # Mobile UI Automation
 
-UI tests for Android apps with **Appium**, **TestNG** and **Cucumber**. The project includes a TestNG smoke test and Cucumber BDD scenarios. The example target app is Android **Settings**, so it works on any emulator with no app to install.
+UI tests for Android apps with **Appium**, **TestNG** and **Cucumber**. Tests are written as Cucumber BDD scenarios and run through TestNG. The example target app is Android **Settings**, so it works on any emulator with no app to install.
 
 ## Tech stack
 
@@ -41,7 +41,7 @@ mvn test -Ddevice.name=emulator-5556
 With Appium and the emulator running:
 
 ```
-# everything (smoke test + Cucumber scenarios)
+# all tests
 mvn test
 
 # only the Cucumber scenarios
@@ -71,15 +71,12 @@ src/test/
 │   ├── core/
 │   │   ├── Config.java          # reads config.properties (+ -D overrides)
 │   │   ├── DriverFactory.java   # creates the Appium AndroidDriver
-│   │   ├── DriverManager.java   # shares one driver per scenario (ThreadLocal)
-│   │   └── BaseTest.java        # TestNG setup/teardown for plain tests
+│   │   └── DriverManager.java   # shares one driver per scenario (ThreadLocal)
 │   ├── runners/
 │   │   └── CucumberRunner.java  # runs the .feature files through TestNG
-│   ├── steps/
-│   │   ├── Hooks.java           # starts/stops the session, screenshot on failure
-│   │   └── SettingsSteps.java   # step definitions
-│   └── tests/
-│       └── SmokeTest.java       # TestNG smoke test
+│   └── steps/
+│       ├── Hooks.java           # starts/stops the session, screenshot on failure
+│       └── SettingsSteps.java   # step definitions
 └── resources/
     ├── config.properties
     └── features/
