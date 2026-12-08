@@ -1,5 +1,5 @@
 Feature: Login
-  Utilizatorul se poate loga cu un cont valid, iar datele invalide sunt respinse cu un mesaj de eroare.
+  A user can log in with a valid account, and invalid input is rejected with an error message.
 
   Background:
     Given the app is launched
@@ -10,8 +10,8 @@ Feature: Login
     Then the "Products" screen is displayed
     And I am logged in
 
-  # Nota: in versiunea 2.2.0 un username/parola gresite (dar completate) sunt acceptate,
-  # asa ca testam doar cazurile pe care aplicatia chiar le valideaza.
+  # Note: in version 2.2.0 a wrong (but filled-in) username/password is accepted,
+  # so we only test the cases the app actually validates.
   Scenario Outline: Login is rejected: <case>
     When I log in with username "<username>" and password "<password>"
     Then I stay on the login screen

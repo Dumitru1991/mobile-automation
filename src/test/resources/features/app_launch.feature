@@ -1,5 +1,5 @@
 Feature: App launch
-  My Demo App porneste corect si afiseaza catalogul de produse.
+  My Demo App starts correctly and shows the product catalog.
 
   Scenario: The app opens on the Products screen
     Given the app is launched

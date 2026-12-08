@@ -22,18 +22,18 @@ public class LoginSteps {
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
     private static final String ID = "com.saucelabs.mydemoapp.android:id/";
 
-    // Meniu
+    // Menu
     private static final By MENU_BUTTON = AppiumBy.accessibilityId("View menu");
     private static final By LOGIN_MENU_ITEM = AppiumBy.accessibilityId("Login Menu Item");
     private static final By LOGOUT_MENU_ITEM = AppiumBy.androidUIAutomator("new UiSelector().text(\"Log Out\")");
 
-    // Ecranul de login
+    // Login screen
     private static final By LOGIN_TITLE = AppiumBy.id(ID + "loginTV");
     private static final By USERNAME_FIELD = AppiumBy.id(ID + "nameET");
     private static final By PASSWORD_FIELD = AppiumBy.id(ID + "passwordET");
     private static final By LOGIN_BUTTON = AppiumBy.id(ID + "loginBtn");
 
-    // Mesajele de eroare apar sub campul de username sau sub cel de parola
+    // Error messages appear under the username field or under the password field
     private static final By USERNAME_ERROR = AppiumBy.id(ID + "nameErrorTV");
     private static final By PASSWORD_ERROR = AppiumBy.id(ID + "passwordErrorTV");
 
@@ -49,7 +49,7 @@ public class LoginSteps {
     private void type(By field, String text) {
         WebElement element = waitVisible(field);
         element.clear();
-        if (!text.isEmpty()) {   // un camp gol in Examples = nu scriem nimic
+        if (!text.isEmpty()) {   // an empty cell in Examples = type nothing
             element.sendKeys(text);
         }
     }
@@ -66,26 +66,26 @@ public class LoginSteps {
         type(USERNAME_FIELD, username);
         type(PASSWORD_FIELD, password);
         if (driver().isKeyboardShown()) {
-            driver().hideKeyboard();   // tastatura poate acoperi butonul de Login
+            driver().hideKeyboard();   // the keyboard can cover the Login button
         }
         waitVisible(LOGIN_BUTTON).click();
     }
 
     @Then("I am logged in")
     public void iAmLoggedIn() {
-        // Dupa login, meniul afiseaza "Log Out" in loc de "Log In"
+        // After login, the menu shows "Log Out" instead of "Log In"
         waitVisible(MENU_BUTTON).click();
         waitVisible(LOGOUT_MENU_ITEM);
     }
 
     @Then("I stay on the login screen")
     public void iStayOnTheLoginScreen() {
-        assertTrue(waitVisible(LOGIN_BUTTON).isDisplayed(), "Nu mai suntem pe ecranul de login");
+        assertTrue(waitVisible(LOGIN_BUTTON).isDisplayed(), "We are no longer on the login screen");
     }
 
     @Then("I see the error {string}")
     public void iSeeTheError(String expected) {
-        // Asteapta sa apara una dintre erori, apoi verifica textul
+        // Wait for one of the errors to appear, then check the text
         new WebDriverWait(driver(), TIMEOUT).until(ExpectedConditions.or(
                 ExpectedConditions.visibilityOfElementLocated(USERNAME_ERROR),
                 ExpectedConditions.visibilityOfElementLocated(PASSWORD_ERROR)));
@@ -95,7 +95,7 @@ public class LoginSteps {
         List<String> all = new java.util.ArrayList<>(errors);
         all.addAll(passwordErrors);
 
-        assertFalse(all.isEmpty(), "Nu a aparut niciun mesaj de eroare");
-        assertTrue(all.contains(expected), "Eroarea asteptata: '" + expected + "', dar pe ecran: " + all);
+        assertFalse(all.isEmpty(), "No error message appeared");
+        assertTrue(all.contains(expected), "Expected error: '" + expected + "', but on screen: " + all);
     }
 }

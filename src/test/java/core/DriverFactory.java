@@ -13,21 +13,21 @@ public final class DriverFactory {
     private DriverFactory() { }
 
     public static AndroidDriver createAndroidDriver() {
-        // Capabilitățile = setările sesiunii, trimise serverului Appium.
-        // UiAutomator2Options setează deja platformName=Android și automationName=UiAutomator2,
-        // și adaugă automat prefixul "appium:" unde e nevoie.
+        // Capabilities = the session settings sent to the Appium server.
+        // UiAutomator2Options already sets platformName=Android and automationName=UiAutomator2,
+        // and adds the "appium:" prefix where needed.
         UiAutomator2Options options = new UiAutomator2Options()
-                .setDeviceName(Config.get("device.name"))     // pe ce device
-                .setAppPackage(Config.get("app.package"))     // ce aplicație
-                .setAppActivity(Config.get("app.activity"))   // cu ce ecran pornește
-                .setNewCommandTimeout(Duration.ofSeconds(120)); // închide sesiunea dacă testul nu mai trimite comenzi 2 minute
+                .setDeviceName(Config.get("device.name"))     // which device
+                .setAppPackage(Config.get("app.package"))     // which app
+                .setAppActivity(Config.get("app.activity"))   // which screen it starts on
+                .setNewCommandTimeout(Duration.ofSeconds(120)); // close the session if the test sends no commands for 2 minutes
 
         try {
             URL appiumServer = URI.create(Config.get("appium.url")).toURL();
-            // Aici se deschide sesiunea: Appium pornește aplicația pe emulator
+            // This opens the session: Appium starts the app on the emulator
             return new AndroidDriver(appiumServer, options);
         } catch (MalformedURLException e) {
-            throw new IllegalStateException("Adresa Appium e invalidă: " + Config.get("appium.url"), e);
+            throw new IllegalStateException("Invalid Appium address: " + Config.get("appium.url"), e);
         }
     }
 }

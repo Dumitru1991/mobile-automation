@@ -1,4 +1,4 @@
-# Build Maven (clase compilate, rapoarte)
+# Maven build output (compiled classes, reports)
 target/
 
 # IDE

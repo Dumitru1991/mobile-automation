@@ -15,7 +15,7 @@
     </properties>
 
     <dependencies>
-        <!-- Appium Java client (aduce si Selenium) -->
+        <!-- Appium Java client (also brings in Selenium) -->
         <dependency>
             <groupId>io.appium</groupId>
             <artifactId>java-client</artifactId>
@@ -23,7 +23,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- TestNG: runner-ul de teste -->
+        <!-- TestNG: the test runner -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
@@ -31,7 +31,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Cucumber: scenarii scrise in Gherkin (.feature), legate de cod prin step definitions -->
+        <!-- Cucumber: scenarios written in Gherkin (.feature), linked to code through step definitions -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
@@ -39,7 +39,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Ruleaza scenariile Cucumber prin TestNG -->
+        <!-- Runs the Cucumber scenarios through TestNG -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-testng</artifactId>
@@ -47,7 +47,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Cucumber 8 are nevoie de o librarie JSON ca sa scrie rapoartele (ex. HTML) -->
+        <!-- Cucumber 8 needs a JSON library to write reports (e.g. HTML) -->
         <dependency>
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
