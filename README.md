@@ -79,11 +79,13 @@ src/test/
 │   │   └── CucumberRunner.java  # runs the .feature files through TestNG
 │   └── steps/
 │       ├── Hooks.java           # starts/stops the session, screenshot on failure
-│       └── AppLaunchSteps.java  # step definitions for app_launch.feature
+│       ├── AppLaunchSteps.java  # steps for app_launch.feature (+ shared "screen is displayed")
+│       └── LoginSteps.java      # steps for login.feature
 └── resources/
     ├── config.properties
     └── features/
-        └── app_launch.feature   # the app opens on the Products screen
+        ├── app_launch.feature   # the app opens on the Products screen
+        └── login.feature        # login: valid user + rejected logins (Scenario Outline)
 ```
 
 ## Writing new tests

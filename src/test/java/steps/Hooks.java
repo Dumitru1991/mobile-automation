@@ -8,16 +8,16 @@ import org.openqa.selenium.OutputType;
 
 public class Hooks {
 
-    @Before   // inaintea FIECARUI scenariu (deci si a fiecarui rand din Examples)
+    @Before   // before EVERY scenario (so also before every Examples row)
     public void startSession() {
         DriverManager.start();
     }
 
-    @After    // dupa fiecare scenariu, chiar daca a picat
+    @After    // after every scenario, even if it failed
     public void endSession(Scenario scenario) {
         try {
             if (scenario.isFailed()) {
-                // Screenshot atasat in raportul HTML, ca sa vezi ce era pe ecran cand a picat
+                // Screenshot attached to the HTML report, to see what was on screen when it failed
                 byte[] png = DriverManager.get().getScreenshotAs(OutputType.BYTES);
                 scenario.attach(png, "image/png", "screenshot");
             }

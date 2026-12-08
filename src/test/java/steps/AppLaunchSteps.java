@@ -20,7 +20,7 @@ public class AppLaunchSteps {
 
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
 
-    // Locatori dupa resource-id (mai stabili decat dupa text)
+    // Locators by resource-id (more stable than by text)
     private static final By SCREEN_TITLE = AppiumBy.id("com.saucelabs.mydemoapp.android:id/productTV");
     private static final By PRODUCT_LIST = AppiumBy.id("com.saucelabs.mydemoapp.android:id/productRV");
     private static final By PRODUCT_TITLES = AppiumBy.id("com.saucelabs.mydemoapp.android:id/titleTV");
@@ -37,18 +37,18 @@ public class AppLaunchSteps {
     @Given("the app is launched")
     public void theAppIsLaunched() {
         assertEquals(driver().getCurrentPackage(), Config.get("app.package"),
-                "Pe ecran e deschisa alta aplicatie decat cea din config");
+                "A different app than the one in config is open on screen");
     }
 
     @Then("the {string} screen is displayed")
     public void theScreenIsDisplayed(String title) {
-        // Asteapta sa treaca splash screen-ul si sa apara titlul ecranului
-        assertEquals(waitVisible(SCREEN_TITLE).getText(), title, "Titlul ecranului nu e cel asteptat");
+        // Wait for the splash screen to pass and the screen title to appear
+        assertEquals(waitVisible(SCREEN_TITLE).getText(), title, "The screen title is not the expected one");
     }
 
     @Then("the product catalog is shown")
     public void theProductCatalogIsShown() {
         waitVisible(PRODUCT_LIST);
-        assertFalse(driver().findElements(PRODUCT_TITLES).isEmpty(), "Lista de produse e goala");
+        assertFalse(driver().findElements(PRODUCT_TITLES).isEmpty(), "The product list is empty");
     }
 }
