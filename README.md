@@ -1,19 +1,18 @@
 # Mobile UI Automation
 
-UI tests for Android apps with **Appium**, **TestNG** and **Cucumber**. Tests are written as Cucumber BDD scenarios and run through TestNG.
+UI tests for Android apps with **Python**, **Appium** and **behave** (BDD, Gherkin). Tests are written as `.feature` scenarios, and each step is backed by a Python function.
 
 The app under test is **[Sauce Labs My Demo App (Android)](https://github.com/saucelabs/my-demo-app-android)**, version 2.2.0, a demo shop made for practising test automation.
 
 ## Tech stack
 
-- Java 21, Maven
-- Appium Java client 10 (UiAutomator2 driver)
-- TestNG 7
-- Cucumber 8 (Gherkin)
+- Python 3.13
+- Appium Python client 6 (UiAutomator2 driver)
+- behave 1.3 (Gherkin, Scenario Outline)
 
 ## Prerequisites
 
-1. **JDK 21** and **Maven**
+1. **Python 3.13**
 2. **Android SDK** with an emulator running (check with `adb devices`)
 3. **Appium 2+** with the UiAutomator2 driver:
    ```
@@ -26,9 +25,19 @@ The app under test is **[Sauce Labs My Demo App (Android)](https://github.com/sa
    adb install <path-to-downloaded.apk>
    ```
 
+## Setup
+
+Create a virtual environment and install the dependencies (once):
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
 ## Configuration
 
-Settings are in [`src/test/resources/config.properties`](src/test/resources/config.properties):
+Settings are in [`config.ini`](config.ini):
 
 | Key | Description | Default |
 |---|---|---|
@@ -37,65 +46,67 @@ Settings are in [`src/test/resources/config.properties`](src/test/resources/conf
 | `app.package` | App under test | `com.saucelabs.mydemoapp.android` |
 | `app.activity` | Activity the app starts on | `.view.activities.SplashActivity` |
 
-Any key can be overridden from the command line, for example:
+Any key can be overridden from the command line with `-D`, for example:
 ```
-mvn test -Ddevice.name=emulator-5556
+behave -D device.name=emulator-5556
 ```
 
 ## Running the tests
 
-With Appium and the emulator running:
+With Appium and the emulator running, and the virtual environment activated:
 
 ```
 # all tests
-mvn test
+behave
 
 # one feature file
-mvn test -Dtest=CucumberRunner "-Dcucumber.features=src/test/resources/features/app_launch.feature"
+behave features/login.feature
 
-# one scenario, by its line number in the feature file
-mvn test -Dtest=CucumberRunner "-Dcucumber.features=src/test/resources/features/app_launch.feature:4"
+# one scenario or Examples row, by its line number in the feature file
+behave features/login.feature:24
 ```
 
 **In VS Code:** open a `.feature` file, press `Ctrl+Shift+P`, choose **Tasks: Run Task**, then pick:
-- **Cucumber: run current feature file**
-- **Cucumber: run scenario at cursor**: runs only the scenario (or Examples row) under the cursor
+- **behave: run current feature file**
+- **behave: run scenario at cursor**: runs only the scenario (or Examples row) under the cursor
+- **behave: run all tests**
+
+The tasks use `.venv` directly, so they work without activating it.
 
 ## Reports
 
-- Cucumber HTML report: `target/cucumber-report.html`. Failed scenarios include a screenshot.
-- TestNG / Surefire reports: `target/surefire-reports/`
+- JUnit XML results: `reports/junit/` (set in [`behave.ini`](behave.ini))
+- Failed scenarios save a screenshot to `reports/screenshots/`
 
 ## Project structure
 
 ```
-src/test/
-├── java/
-│   ├── core/
-│   │   ├── Config.java          # reads config.properties (+ -D overrides)
-│   │   ├── DriverFactory.java   # creates the Appium AndroidDriver
-│   │   └── DriverManager.java   # shares one driver per scenario (ThreadLocal)
-│   ├── runners/
-│   │   └── CucumberRunner.java  # runs the .feature files through TestNG
-│   └── steps/
-│       ├── Hooks.java           # starts/stops the session, screenshot on failure
-│       ├── AppLaunchSteps.java  # steps for app_launch.feature (+ shared "screen is displayed")
-│       └── LoginSteps.java      # steps for login.feature
-└── resources/
-    ├── config.properties
-    └── features/
-        ├── app_launch.feature   # the app opens on the Products screen
-        └── login.feature        # login: valid user + rejected logins (Scenario Outline)
+├── config.ini                  # Appium / device / app settings
+├── behave.ini                  # behave options (JUnit reports)
+├── requirements.txt            # Python dependencies
+├── core/
+│   ├── config.py               # reads config.ini (+ -D overrides)
+│   ├── driver_factory.py       # creates the Appium driver
+│   └── waits.py                # wait_visible() helper
+└── features/
+    ├── environment.py          # hooks: starts/stops the session, screenshot on failure
+    ├── app_launch.feature      # the app opens on the Products screen
+    ├── login.feature           # login: valid user + rejected logins (Scenario Outline)
+    └── steps/
+        ├── app_launch_steps.py # steps for app_launch.feature (+ shared "screen is displayed")
+        └── login_steps.py      # steps for login.feature
 ```
 
 ## Writing new tests
 
-1. Add a `.feature` file in `src/test/resources/features/`.
-2. Reuse existing steps where you can. For new steps, run the feature: Cucumber prints a ready-made Java snippet for every step that has no code yet.
-3. Paste the snippet into a class in `src/test/java/steps/` and add the Appium code. Get the driver with `DriverManager.get()`. Sessions are started and closed by `Hooks`.
+1. Add a `.feature` file in `features/`.
+2. Reuse existing steps where you can. For new steps, run the feature: behave prints a ready-made Python snippet for every step that has no code yet.
+3. Paste the snippet into a file in `features/steps/` and add the Appium code. The driver is `context.driver`, and settings are read with `context.app_config.get("key")`. Sessions are started and closed by `features/environment.py`.
 
 Prefer locating elements by `resource-id` (for example `com.saucelabs.mydemoapp.android:id/productTV`). To see the IDs and texts on the current screen:
 ```
 adb shell uiautomator dump /sdcard/ui.xml
 adb shell cat /sdcard/ui.xml
 ```
+
+> Step text in quotes like `"{title}"` does not match an empty string `""`. For steps that need to accept empty values, use a regular expression matcher, as `login_steps.py` does for the login step.

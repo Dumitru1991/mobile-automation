@@ -1,11 +1,12 @@
-# Maven build output (compiled classes, reports)
-target/
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Test output (JUnit XML, failure screenshots)
+reports/
 
 # IDE
 .idea/
-*.iml
-.classpath
-.project
-.settings/
 .vscode/*
 !.vscode/tasks.json
