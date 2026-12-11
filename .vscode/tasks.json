@@ -2,16 +2,26 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Cucumber: run current feature file",
-            "type": "shell",
-            "command": "mvn test -Dtest=CucumberRunner '-Dcucumber.features=${relativeFile}'",
+            "label": "behave: run current feature file",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "args": ["-m", "behave", "${relativeFile}"],
             "group": "test",
             "problemMatcher": []
         },
         {
-            "label": "Cucumber: run scenario at cursor",
-            "type": "shell",
-            "command": "mvn test -Dtest=CucumberRunner '-Dcucumber.features=${relativeFile}:${lineNumber}'",
+            "label": "behave: run scenario at cursor",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "args": ["-m", "behave", "${relativeFile}:${lineNumber}"],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "behave: run all tests",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "args": ["-m", "behave"],
             "group": "test",
             "problemMatcher": []
         }
