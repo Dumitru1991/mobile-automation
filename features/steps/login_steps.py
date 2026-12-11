@@ -10,7 +10,7 @@ APP_ID = "com.saucelabs.mydemoapp.android:id/"
 # Menu
 MENU_BUTTON = (AppiumBy.ACCESSIBILITY_ID, "View menu")
 LOGIN_MENU_ITEM = (AppiumBy.ACCESSIBILITY_ID, "Login Menu Item")
-LOGOUT_MENU_ITEM = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("Log Out")')
+LOGOUT_MENU_ITEM = (AppiumBy.XPATH, '//*[@text="Log Out"]')
 
 # Login screen
 LOGIN_TITLE = (AppiumBy.ID, APP_ID + "loginTV")

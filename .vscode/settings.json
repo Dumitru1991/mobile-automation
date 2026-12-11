@@ -1,0 +1,6 @@
+{
+    // Cucumber extension: where the .feature files and the Python (behave) steps are,
+    // so it can autocomplete steps and jump from a step to its code
+    "cucumber.features": ["features/**/*.feature"],
+    "cucumber.glue": ["features/steps/**/*.py"]
+}
