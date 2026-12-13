@@ -10,3 +10,4 @@ reports/
 .idea/
 .vscode/*
 !.vscode/tasks.json
+!.vscode/settings.json

@@ -5,7 +5,9 @@ from pathlib import Path
 
 from behave.model_core import Status
 
+from core import adb
 from core.config import Config
+from core.crash_detection import read_new_log_lines
 from core.driver_factory import create_android_driver
 
 SCREENSHOTS_DIR = Path("reports") / "screenshots"
@@ -19,6 +21,10 @@ def before_all(context):
 def before_scenario(context, scenario):
     # Runs before EVERY scenario (so also before every Examples row)
     context.driver = create_android_driver(context.app_config)
+    # Device log (logcat) for crash checks: drop older lines, so a crash from an
+    # earlier scenario can't be blamed on this one
+    read_new_log_lines(context.driver)
+    context.log_lines = []
 
 
 def after_scenario(context, scenario):
@@ -36,3 +42,6 @@ def after_scenario(context, scenario):
     finally:
         driver.quit()
         context.driver = None
+        # A crash dialog left on screen ("... keeps stopping") would cover the app
+        # in the next scenario, so close any system dialog
+        adb.close_system_dialogs(context.app_config.get("device.name"))
